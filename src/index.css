@@ -1,0 +1,440 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@import "@heroui/styles";
+
+:root {
+  color-scheme: light;
+  --rp-bg: #f3f5fa;
+  --rp-bg-subtle: #ebeff7;
+  --rp-surface: #ffffff;
+  --rp-surface-2: #f4f6fb;
+  --rp-surface-hover: #edf1f8;
+  --rp-surface-glass: rgba(255, 255, 255, 0.84);
+  --rp-border: #e3e8f2;
+  --rp-border-strong: #cdd6e5;
+  --rp-text: #0f172a;
+  --rp-text-muted: #526077;
+  --rp-text-subtle: #7c89a0;
+  --rp-accent: #2563eb;
+  --rp-accent-hover: #1d4ed8;
+  --rp-accent-2: #4f46e5;
+  --rp-accent-soft: #eaf1ff;
+  --rp-accent-text: #1d4ed8;
+  --rp-accent-border: #c5d9ff;
+  --rp-success: #059669;
+  --rp-success-soft: #e6f7f1;
+  --rp-danger: #dc2626;
+  --rp-danger-soft: #fef0f0;
+  --rp-danger-border: #fecaca;
+  --rp-unread: #eef4ff;
+  --rp-unread-border: #c8dcff;
+  --rp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --rp-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --rp-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --rp-shadow-lg: 0 24px 64px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(15, 23, 42, 0.05);
+  --rp-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --rp-cover-gradient: linear-gradient(120deg, #0f172a 0%, #1e3a8a 48%, #4f46e5 100%);
+
+  /* Keep legacy variable aliases working */
+  --app-bg: var(--rp-bg);
+  --app-surface: var(--rp-surface);
+  --app-text: var(--rp-text);
+  --app-muted: var(--rp-text-muted);
+  --app-border: var(--rp-border);
+  --app-accent: var(--rp-accent);
+
+  /* Align HeroUI v3 semantic tokens */
+  --background: var(--rp-bg);
+  --foreground: var(--rp-text);
+  --surface: var(--rp-surface);
+  --surface-foreground: var(--rp-text);
+  --overlay: var(--rp-surface);
+  --overlay-foreground: var(--rp-text);
+  --muted: var(--rp-text-muted);
+  --border: var(--rp-border);
+  --default: var(--rp-surface-2);
+  --default-hover: var(--rp-surface-hover);
+  --default-foreground: var(--rp-text);
+  --accent: var(--rp-accent);
+  --accent-hover: var(--rp-accent-hover);
+  --accent-foreground: #ffffff;
+  --accent-soft: var(--rp-accent-soft);
+  --accent-soft-foreground: var(--rp-accent-text);
+  --danger: var(--rp-danger);
+  --danger-hover: #b91c1c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rp-bg: #080d19;
+  --rp-bg-subtle: #0d1424;
+  --rp-surface: #101829;
+  --rp-surface-2: #162036;
+  --rp-surface-hover: #1c2944;
+  --rp-surface-glass: rgba(16, 24, 41, 0.84);
+  --rp-border: rgba(148, 163, 184, 0.14);
+  --rp-border-strong: rgba(148, 163, 184, 0.24);
+  --rp-text: #eef2ff;
+  --rp-text-muted: #9aa8c0;
+  --rp-text-subtle: #6e7e98;
+  --rp-accent: #3b82f6;
+  --rp-accent-hover: #2563eb;
+  --rp-accent-2: #6366f1;
+  --rp-accent-soft: rgba(59, 130, 246, 0.15);
+  --rp-accent-text: #7fb4ff;
+  --rp-accent-border: rgba(96, 165, 250, 0.28);
+  --rp-success: #34d399;
+  --rp-success-soft: rgba(16, 185, 129, 0.14);
+  --rp-danger: #f87171;
+  --rp-danger-soft: rgba(239, 68, 68, 0.14);
+  --rp-danger-border: rgba(248, 113, 113, 0.28);
+  --rp-unread: rgba(59, 130, 246, 0.12);
+  --rp-unread-border: rgba(96, 165, 250, 0.28);
+  --rp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --rp-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.26), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --rp-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --rp-shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.48), 0 6px 20px rgba(0, 0, 0, 0.3);
+  --rp-cover-gradient: linear-gradient(120deg, #0b132b 0%, #1e2e66 50%, #3730a3 100%);
+
+  /* Align HeroUI v3 semantic tokens for dark mode */
+  --danger-hover: #ef4444;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--rp-bg);
+    color: var(--rp-text);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--rp-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--rp-accent-soft);
+    color: var(--rp-accent-text);
+  }
+}
+
+@layer components {
+  .rp-card {
+    background-color: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    border-radius: 1.25rem;
+    box-shadow: var(--rp-shadow-sm);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .rp-card-interactive:hover {
+    border-color: var(--rp-border-strong);
+    box-shadow: var(--rp-shadow-md);
+  }
+
+  .rp-surface-subtle {
+    background-color: var(--rp-surface-2);
+    border: 1px solid var(--rp-border);
+  }
+
+  .rp-input {
+    width: 100%;
+    border-radius: 0.875rem;
+    border: 1px solid var(--rp-border);
+    background-color: var(--rp-surface-2);
+    color: var(--rp-text);
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  .rp-input::placeholder {
+    color: var(--rp-text-subtle);
+  }
+
+  .rp-input:hover:not(:disabled) {
+    border-color: var(--rp-border-strong);
+  }
+
+  .rp-input:focus {
+    outline: none;
+    background-color: var(--rp-surface);
+    border-color: var(--rp-accent);
+    box-shadow: 0 0 0 4px var(--rp-accent-soft);
+  }
+
+  .rp-btn-primary {
+    --button-bg: var(--rp-accent);
+    --button-bg-hover: var(--rp-accent-hover);
+    --button-bg-pressed: var(--rp-accent-hover);
+    --button-fg: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    background: var(--rp-gradient);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    transition: transform 140ms ease, box-shadow 160ms ease, opacity 160ms ease, filter 160ms ease;
+  }
+
+  .rp-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    transform: translateY(-1px);
+  }
+
+  .rp-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .rp-btn-primary:disabled {
+    opacity: 0.55;
+    box-shadow: none;
+  }
+
+  .rp-btn-secondary {
+    --button-bg: var(--rp-surface);
+    --button-bg-hover: var(--rp-surface-hover);
+    --button-bg-pressed: var(--rp-surface-hover);
+    --button-fg: var(--rp-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--rp-border);
+    background-color: var(--rp-surface);
+    color: var(--rp-text);
+    font-weight: 600;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .rp-btn-secondary:hover:not(:disabled) {
+    background-color: var(--rp-surface-hover);
+    border-color: var(--rp-border-strong);
+  }
+
+  .rp-btn-secondary:disabled {
+    opacity: 0.55;
+  }
+
+  .rp-btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    background-color: var(--rp-accent-soft);
+    color: var(--rp-accent-text);
+    font-weight: 600;
+    transition: background-color 150ms ease, transform 140ms ease, opacity 150ms ease;
+  }
+
+  .rp-btn-soft:hover:not(:disabled) {
+    filter: brightness(0.96);
+  }
+
+  html[data-theme="dark"] .rp-btn-soft:hover:not(:disabled) {
+    filter: brightness(1.18);
+  }
+
+  .rp-badge-accent {
+    background-color: var(--rp-accent-soft);
+    color: var(--rp-accent-text);
+    border: 1px solid var(--rp-accent-border);
+  }
+
+  .rp-brand-mark {
+    background: var(--rp-gradient);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  }
+
+  .rp-glass-nav {
+    background-color: var(--rp-surface-glass);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--rp-border);
+  }
+
+  .rp-dropdown {
+    background-color: var(--rp-surface);
+    border: 1px solid var(--rp-border);
+    box-shadow: var(--rp-shadow-lg);
+    color: var(--rp-text);
+  }
+
+  .rp-popover-item {
+    color: var(--rp-text-muted);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .rp-popover-item:hover {
+    background-color: var(--rp-surface-hover);
+    color: var(--rp-text);
+  }
+
+  .auth-page {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 10%, rgba(37, 99, 235, 0.12), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 88% 90%, rgba(79, 70, 229, 0.12), transparent 65%),
+      var(--rp-bg);
+  }
+
+  html[data-theme="dark"] .auth-page {
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 10%, rgba(59, 130, 246, 0.16), transparent 65%),
+      radial-gradient(ellipse 55% 45% at 88% 90%, rgba(99, 102, 241, 0.15), transparent 65%),
+      var(--rp-bg);
+  }
+
+  .auth-card {
+    border: 1px solid var(--rp-border);
+    border-radius: 1.75rem;
+    background: var(--rp-surface);
+    box-shadow: var(--rp-shadow-lg);
+  }
+
+  .notification-unread {
+    background-color: var(--rp-unread);
+    border-color: var(--rp-unread-border);
+  }
+
+  .row {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4;
+  }
+
+  /* Soft scrollbar */
+  .rp-scrollbar-none {
+    scrollbar-width: none;
+  }
+  .rp-scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Subtle entrance animation */
+@keyframes rpFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rp-fade-up {
+  animation: rpFadeUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Align HeroUI Modal & Dropdown Popover with active theme tokens */
+[data-slot="modal-dialog"],
+.modal__dialog,
+[role="dialog"] {
+  background-color: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-border);
+  box-shadow: var(--rp-shadow-lg);
+  border-radius: 1.5rem;
+}
+
+[data-slot="modal-heading"],
+.modal__heading {
+  color: var(--rp-text);
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 700;
+}
+
+[data-slot="modal-close-trigger"],
+.modal__close-trigger {
+  color: var(--rp-text-muted);
+}
+
+[data-slot="modal-close-trigger"]:hover,
+.modal__close-trigger:hover {
+  background-color: var(--rp-surface-hover);
+  color: var(--rp-text);
+}
+
+[data-slot="dropdown-popover"],
+.dropdown__popover {
+  background-color: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-border);
+  box-shadow: var(--rp-shadow-lg);
+  border-radius: 1rem;
+}
+
+[data-slot="dropdown-item"]:hover,
+[data-slot="dropdown-item"][data-hovered="true"] {
+  background-color: var(--rp-surface-hover);
+}
+
+/* Keep React Toastify polished and matched to theme */
+.Toastify__toast {
+  border-radius: 1rem !important;
+  border: 1px solid var(--rp-border) !important;
+  background: var(--rp-surface) !important;
+  color: var(--rp-text) !important;
+  box-shadow: var(--rp-shadow-md) !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+}
+
+.Toastify__close-button {
+  color: var(--rp-text-muted) !important;
+  opacity: 0.8 !important;
+}
